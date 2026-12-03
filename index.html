@@ -54,6 +54,7 @@ section{padding:80px 0}
 .nav a:hover{color:var(--yellow)}
 .nav .nav-cta{background:var(--yellow);color:#000;font-weight:600;padding:8px 20px;border-radius:5px;transition:opacity .2s}
 .nav .nav-cta:hover{color:#000;opacity:.88}
+#demoMapLink{font-weight:600}
 
 /* hero */
 .hero{position:relative;color:#fff;background:#2a1e1e url(img/Digital-Map.jpg) center/cover no-repeat;padding:150px 0 90px}
@@ -61,10 +62,13 @@ section{padding:80px 0}
 .hero .wrap{position:relative;max-width:1140px}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;letter-spacing:3px;color:var(--yellow);font-weight:500;border:1px solid rgba(254,194,17,.55);border-radius:30px;padding:6px 16px}
-.hero h1{font-size:54px;font-weight:700;letter-spacing:4px;line-height:1.22;margin:22px 0 22px;color:#f0f0f0}
+.hero h1{font-size:40px;font-weight:700;letter-spacing:2px;line-height:1.25;margin:0 0 34px;color:#f0f0f0}
+.hero h1 .h1-big{display:block;font-size:80px;font-weight:700;letter-spacing:3px;line-height:1.1;margin-bottom:10px}
+.hero h1 span{display:block}
 .hero h1 span{color:var(--yellow)}
-.hero .lead{font-size:17px;max-width:560px;color:rgba(255,255,255,.88)}
-.hero .ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero .lead{font-size:17px;line-height:1.9;max-width:560px;color:rgba(255,255,255,.88)}
+.hero .ctas{display:flex;gap:16px;margin-top:56px;flex-wrap:wrap}
+@media(max-width:860px){.hero .ctas{margin-top:36px}.hero h1{margin-bottom:24px}}
 .checks{display:flex;gap:24px;margin-top:28px;font-size:15px;color:rgba(255,255,255,.85);flex-wrap:wrap}
 .checks span::before{content:"✓";color:var(--yellow);margin-left:8px;font-weight:700}
 .hero-stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:rgba(255,255,255,.75)}
@@ -134,8 +138,10 @@ section{padding:80px 0}
 .side p{font-size:15px;color:var(--text)}
 
 /* security panel (layout of the new site, yellow) */
-#security{background:#1c1c1c;color:#fff;position:relative;overflow:hidden}
-#security::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(254,194,17,.12),rgba(254,194,17,0) 45%);pointer-events:none}
+#potential{background:#1c1c1c;color:#fff;position:relative;overflow:hidden}
+#potential::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(254,194,17,.12),rgba(254,194,17,0) 45%);pointer-events:none}
+#potential::after{content:"";position:absolute;inset:0;background:url(img/topo-lines-no-roads.svg) center/cover no-repeat;opacity:.028;pointer-events:none}
+#potential>.wrap{position:relative;z-index:1}
 .secure{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
 .secure-intro{text-align:right}
 .shield{width:92px;height:92px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(254,194,17,.12),0 0 0 26px rgba(254,194,17,.05)}
@@ -148,6 +154,21 @@ section{padding:80px 0}
 .secure-list .ic{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--yellow);display:grid;place-items:center}
 .secure-list .ic svg{width:21px;height:21px}
 .secure-list h4{font-size:17px;font-weight:700;color:#fff;letter-spacing:1px}
+.services{position:relative;margin-top:70px;padding-top:50px;border-top:1px solid rgba(255,255,255,.12)}
+.services-title{font-size:22px;font-weight:700;letter-spacing:3px;color:#fff;text-align:center;margin-bottom:34px}
+.pot-head{position:relative;text-align:center;margin-bottom:50px}
+.pot-head .shield{margin:0 auto}
+.pot-head h2{font-size:35px;font-weight:700;letter-spacing:5px;color:#fff;line-height:1.3;margin-top:40px}
+.pot-head .divider{margin:26px auto 0}
+.pot-head .secure-sub{margin:12px auto 0;max-width:520px}
+.services-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px 24px;text-align:center}
+.svc .ic{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--yellow);display:grid;place-items:center;margin:0 auto 16px}
+.svc .ic svg{width:24px;height:24px}
+.svc h4{font-size:17px;font-weight:700;color:#fff;letter-spacing:1px}
+.svc p{font-size:15px;color:#bdbdbd;margin-top:8px;line-height:1.7}
+.pot-cta{position:relative;text-align:center;margin-top:52px}
+.pot-cta .btn{font-weight:600;padding:13px 40px}
 .secure-list p{font-size:15px;color:#bdbdbd;margin-top:4px}
 
 /* yellow band */
@@ -190,8 +211,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--yellow)}
 textarea{grid-column:1/-1;min-height:110px;resize:vertical}
 form .btn{grid-column:1/-1;justify-self:center;padding:12px 60px}
 
-footer{background:var(--dark);color:#999;text-align:center;padding:40px 0;font-size:13px}
+footer{position:relative;background:#1c1c1c;color:#999;text-align:center;padding:40px 0;font-size:13px}
 footer .logo{justify-content:center;margin-bottom:12px}
+footer{overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(254,194,17,.12),rgba(254,194,17,0) 45%);pointer-events:none}
+footer::after{content:"";position:absolute;inset:0;background:url(img/topo-lines-no-roads.svg) center/cover no-repeat;opacity:.028;pointer-events:none}
+footer>*{position:relative;z-index:1}
 .logo-mark{width:38px;height:38px;font-size:20px}
 footer b{color:#ddd}
 
@@ -199,13 +224,16 @@ footer b{color:#ddd}
   .nav{display:none}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero{padding:120px 0 70px}
-  .hero h1{font-size:36px;letter-spacing:2px}
+  .hero h1{font-size:28px;letter-spacing:1px}
+  .hero h1 .h1-big{font-size:54px}
   .map-pop{right:0}
   .head h2{font-size:26px;letter-spacing:3px}
   .grid3,.councils{grid-template-columns:1fr 1fr}
   .grid3.steps,#benefits .grid3{gap:48px 40px}
   .row,.side,.faq{grid-template-columns:1fr}
   .secure{grid-template-columns:1fr;gap:40px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .pot-head h2{font-size:26px;letter-spacing:3px}
   .logo-img{height:64px}
   .row.flip .shot{order:0}
   .row{gap:28px;margin-bottom:60px}
@@ -213,13 +241,15 @@ footer b{color:#ddd}
   .contact-ways{gap:50px}
 }
 @media (max-width:560px){
+  .services-grid{grid-template-columns:1fr}
   section{padding:60px 0}
   .wrap{padding:0 16px}
   .grid3,.councils{grid-template-columns:1fr}
   .map-legend{left:8px;gap:10px;font-size:12px}
   .map-pop{width:180px;bottom:60px}
   .map-search{right:12px}
-  .hero h1{font-size:30px}
+  .hero h1{font-size:23px}
+  .hero h1 .h1-big{font-size:44px}
   .hero-stats b{font-size:24px}
   .stat b{font-size:34px}
   form{grid-template-columns:1fr}
@@ -239,9 +269,9 @@ footer b{color:#ddd}
       <a href="#system">המערכת</a>
       <a href="#customers">לקוחות</a>
       <a href="#process">איך זה עובד</a>
-      <a href="#security">אבטחה</a>
+      <a href="#potential">פוטנציאל</a>
       <a href="#faq">שאלות</a>
-      <a href="#contact" class="nav-cta">תיאום הדגמה</a>
+      <a href="#contact" class="nav-cta">לתיאום פגישה</a>
     </nav>
   </div>
 </header>
@@ -250,20 +280,12 @@ footer b{color:#ddd}
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>מיפוי דיגיטלי לבתי עלמין</div>
-      <h1>כל קבר במקומו.<br><span>כל פרט במקום אחד.</span></h1>
-      <p class="lead">&rlm;digitalmap ממפה את בית העלמין ומעבירה אותו למערכת אחת: מפה מדויקת, כרטיס לכל קבר ונפטר, תכנון חלקות וחיפוש מהיר, מהמשרד או מהטלפון בשטח.</p>
+      <h1><b class="h1-big">מיפוי דיגיטלי</b><span>לכל מה שהיישוב מנהל.</span></h1>
+      <p class="lead">מתחילים מבית העלמין, וממשיכים לתשתיות, שטחים חקלאיים, נחלות, מבנים ונכסים. הכול על מפה חכמה אחת, מהמשרד או מהטלפון בשטח.</p>
       <div class="ctas">
-        <a href="#contact" class="btn">תיאום הדגמה</a>
-        <a href="#process" class="btn btn-ghost">איך זה עובד</a>
+        <a href="https://gderot.digitalmap.co.il/" id="demoMapLink" class="btn" target="_blank" rel="noopener">מיפוי לדוגמה</a>
+        <a href="#contact" class="btn btn-ghost">תיאום פגישה</a>
       </div>
-      <div class="checks"><span>המיפוי עלינו</span><span>הנתונים הקיימים עוברים איתכם</span><span>הדרכה וליווי שוטף</span></div>
-      <a href="#customers" class="hero-stats">
-        <span><b>6</b> מועצות</span>
-        <span><b>29</b> בתי עלמין</span>
-        <span><b>27,000+</b> קברים ממופים</span>
-        <em>בחרו בנו ←</em>
-      </a>
     </div>
     <div class="hero-map">
       <div class="map-card"><svg viewBox="0 0 540 480" class="map-svg" role="img" aria-label="איור של מפת בית עלמין עם קברים בצבעים לפי סטטוס"><rect width="540" height="480" fill="#EDEDED"></rect><rect x="0" y="0" width="540" height="480" fill="url(#lawn)"></rect><path d="M270 0v480M0 222h540" stroke="#FFFFFF" stroke-width="20"></path><path d="M270 0v480M0 222h540" stroke="#D2D2D2" stroke-width="1" stroke-dasharray="4 6"></path><circle cx="270" cy="222" r="26" fill="#FFFFFF"></circle><circle cx="270" cy="222" r="9" fill="#FEC211"></circle><g><rect x="28" y="34" width="252" height="196" rx="10" fill="#F7F7F7" stroke="#DDDDDD"></rect><rect x="40" y="46" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="46" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="82" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="66" y="82" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="82" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="144" y="82" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="82" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="82" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="118" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="118" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="154" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="118" y="154" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="154" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="40" y="190" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="190" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="190" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="190" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="190" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="190" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect></g><g><rect x="288" y="34" width="226" height="196" rx="10" fill="#F7F7F7" stroke="#DDDDDD"></rect><rect x="300" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="46" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="46" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="82" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="82" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="118" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="118" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="118" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="154" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="154" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="154" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="190" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="190" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect></g><g><rect x="28" y="226" width="252" height="232" rx="10" fill="#F7F7F7" stroke="#DDDDDD"></rect><rect x="40" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="238" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="274" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="274" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="274" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="310" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="310" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="310" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="196" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="310" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="346" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="346" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="222" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="346" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="382" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="66" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="382" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="382" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="40" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="66" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="92" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="118" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="144" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="170" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="196" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="222" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="248" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect></g><g><rect x="288" y="226" width="226" height="232" rx="10" fill="#F7F7F7" stroke="#DDDDDD"></rect><rect x="300" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="238" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="238" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="238" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="238" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="274" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="274" width="20" height="28" rx="4" fill="#FEC211" stroke="#1C1C1C" stroke-width="2.5" class="sel"></rect><rect x="378" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="274" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="274" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="274" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="310" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="326" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="310" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="310" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="346" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="346" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="346" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="346" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="346" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="382" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="326" y="382" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="382" width="20" height="28" rx="4" fill="#E57373" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="382" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="482" y="382" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="300" y="418" width="20" height="28" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="3 2"></rect><rect x="326" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="352" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="378" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="404" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="430" y="418" width="20" height="28" rx="4" fill="#B9BCBF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="456" y="418" width="20" height="28" rx="4" fill="#8FC2CF" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect><rect x="482" y="418" width="20" height="28" rx="4" fill="#FEC211" stroke="rgba(0,0,0,.14)" stroke-width="1"></rect></g><defs><pattern id="lawn" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#E0E0E0"></circle><circle cx="10" cy="9" r="1" fill="#E0E0E0"></circle></pattern></defs></svg></div>
@@ -288,8 +310,8 @@ footer b{color:#ddd}
 <section id="benefits">
   <div class="wrap">
     <div class="head">
-      <h2>למה לנהל על מפה</h2>
-      <p>ספרים ורשימות לא מראים איפה הקבר נמצא, מה פנוי ומה שמור. מפה כן.</p>
+      <h2>למה מפה דיגיטלית</h2>
+      <p>מפסיקים לחפש, מתחילים לראות. כל קבר, צינור וחלקה במקום המדויק, במרחק לחיצה.</p>
       <div class="divider"></div>
     </div>
     <div class="grid3">
@@ -298,7 +320,7 @@ footer b{color:#ddd}
       <div class="feat"><img src="img/search.png" alt=""><h3>חיפוש קבר בשניות</h3><p>לפי שם, שם הורה או מספר קבר, והמפה מתמקדת בו.</p></div>
       <div class="feat"><img src="img/save-time.png" alt=""><h3>חיסכון בזמן</h3><p>פחות טלפונים ופחות חיפוש בתיקים. המידע זמין לכל מי שמורשה, מכל מקום.</p></div>
       <div class="feat"><img src="img/bug-free.png" alt=""><h3>פחות טעויות</h3><p>מקור אחד לכל הנתונים, שכל שינוי בו נרשם, במקום כמה עותקים שלא תואמים.</p></div>
-      <div class="feat"><img src="img/service.png" alt=""><h3>שירות למשפחות</h3><p>תשובה מיידית למשפחה שמחפשת קבר, והכוונה מדויקת בשטח.</p></div>
+      <div class="feat"><img src="img/service.png" alt=""><h3>שירות לקהילה</h3><p>תשובה מיידית לכל מי שמחפש קבר, והכוונה מדויקת בשטח.</p></div>
     </div>
   </div>
 </section>
@@ -307,13 +329,13 @@ footer b{color:#ddd}
 <section id="system" class="bg-gray">
   <div class="wrap">
     <div class="head">
-      <h2>המערכת</h2>
-      <p>נבנתה לעבודה היומיומית של מנהלי בתי עלמין ומועצות דתיות.</p>
+      <h2>מערכת <bdi>Digitalmap</bdi></h2>
+      <p>נבנתה למנהלים ולמועצות שרוצים לראות את כל התמונה ולקבל החלטות מושכלות.</p>
       <div class="divider"></div>
     </div>
 
     <div class="row">
-      <div class="shot"><img src="img/map-black.jpg" alt="מפת בית העלמין במערכת"></div>
+      <div class="shot"><img src="img/map-black-logo-right.jpg" alt="מפת בית העלמין במערכת"></div>
       <div>
         <div class="tag">מפה</div>
         <h3>מפה חיה של בית העלמין</h3>
@@ -323,7 +345,7 @@ footer b{color:#ddd}
     </div>
 
     <div class="row flip">
-      <div class="shot"><img src="img/card-black.jpg" alt="כרטיס קבר במערכת"></div>
+      <div class="shot"><img src="img/card-black-logo-right.jpg" alt="כרטיס קבר במערכת"></div>
       <div>
         <div class="tag">כרטיס קבר</div>
         <h3>כל הפרטים בכרטיס אחד</h3>
@@ -333,20 +355,13 @@ footer b{color:#ddd}
     </div>
 
     <div class="row">
-      <div class="shot"><img src="img/lists-black.jpg" alt="רשימות וייצוא במערכת"></div>
+      <div class="shot"><img src="img/lists-black-yellow-tab.jpg" alt="רשימות וייצוא במערכת"></div>
       <div>
         <div class="tag">רשימות</div>
         <h3>רשימות וייצוא לאקסל</h3>
         <p>רשימות נפטרים, קברים פנויים ושמורים וחובות פתוחים, מסוננות לפי חלקה, עם ייצוא לאקסל בלחיצה.</p>
         <ul class="ticks"><li>סינון וחיפוש מהיר</li><li>ייצוא לאקסל</li><li>סיכום לכל בית עלמין</li></ul>
       </div>
-    </div>
-
-    <div class="data">
-      <div class="tag">מבנה נתונים</div>
-      <h3>מוכנים לחיבור עם מערכות אחרות</h3>
-      <p>אנחנו מתאימים את מבנה הנתונים למבנה שיאפשר התממשקות עתידית עם מערכות אחרות, כולל מערכות ממשלתיות. כל קבר, נפטר, רכישה ותשלום נשמרים כרשומה מסודרת, לא כטקסט חופשי.</p>
-      <ul class="ticks"><li>רשומות מובנות: חלקה, שורה, קבר, קומה, נפטר, רכישה ותשלום</li><li>בנוי להתממשקות עתידית, כולל מערכות ממשלתיות</li><li>הנתונים שלכם: ייצוא לאקסל בכל רגע</li></ul>
     </div>
   </div>
 </section>
@@ -355,7 +370,7 @@ footer b{color:#ddd}
 <section>
   <div class="wrap">
     <div class="head">
-      <h2>ועוד במערכת</h2>
+      <h2>כל מה שצריך, במקום אחד</h2>
       <p>פשוט • נגיש • מכל מקום</p>
       <div class="divider"></div>
     </div>
@@ -364,6 +379,8 @@ footer b{color:#ddd}
       <div class="it"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 4 16l20 10 20-10z" stroke="#bdbdbd"/><path d="M4 24l20 10 20-10" stroke="#bdbdbd"/><path d="M4 32l20 10 20-10" stroke="#fec211"/></svg></div><div><h4>כמה בתי עלמין, מערכת אחת</h4><p>מועצה עם כמה בתי עלמין רואה את כולם במקום אחד, עם הרשאות לכל אחד.</p></div></div>
       <div class="it"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="7" stroke="#bdbdbd"/><path d="M5 40c0-8 6-13 13-13s13 5 13 13" stroke="#bdbdbd"/><circle cx="34" cy="18" r="5" stroke="#fec211"/><path d="M33 28c6 0 10 4 10 11" stroke="#fec211"/></svg></div><div><h4>משתמשים והרשאות</h4><p>מוסיפים אנשי צוות ומחליטים מי צופה, מי עורך ומי מנהל.</p></div></div>
       <div class="it"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26v-4a14 14 0 0128 0v4" stroke="#bdbdbd"/><rect x="6" y="26" width="8" height="12" rx="3" stroke="#bdbdbd"/><rect x="34" y="26" width="8" height="12" rx="3" stroke="#bdbdbd"/><path d="M38 38c0 4-4 6-10 6h-4" stroke="#fec211"/></svg></div><div><h4>חשבון ושירות</h4><p>פרטי ההסכם, מסמכים, הודעות ופתיחת קריאת שירות, מתוך המערכת.</p></div></div>
+      <div class="it"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z" stroke="#bdbdbd"/><path d="m17 24 5 5 9-10" stroke="#fec211"/></svg></div><div><h4>מידע מאובטח</h4><p>הרשאות לפי תפקיד, אימות דו-שלבי, יומן פעולות וחיבור מוצפן. רק מי שצריך רואה.</p></div></div>
+      <div class="it"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 4H12a3 3 0 0 0-3 3v34a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V15z" stroke="#bdbdbd"/><path d="M28 4v11h11" stroke="#bdbdbd"/><path d="M17 37V29M24 37V23M31 37v-5" stroke="#fec211"/></svg></div><div><h4>ייצוא ודוחות</h4><p>ייצוא רשימות לאקסל וסיכום לכל בית עלמין, בלחיצה אחת.</p></div></div>
     </div>
   </div>
 </section>
@@ -390,8 +407,24 @@ footer b{color:#ddd}
       <div class="it"><div class="ic"><img src="img/grave.png" alt=""></div><div><h4>ניהול סטטוסים</h4><p>ניהול סטטוס קברים: נפטר • שמור • פנוי • עתידי.</p></div></div>
       <div class="it"><div class="ic"><img src="img/print.png" alt=""></div><div><h4>הדפסת מפה</h4><p>לכל מקרה, אפשר גם להדפיס במידה וצריך.</p></div></div>
       <div class="it"><div class="ic"><img src="img/statistics.png" alt=""></div><div><h4>ניהול סטטיסטיקה</h4><p>אפשרות להציג כמויות ופוטנציאל עתידי.</p></div></div>
-      <div class="it"><div class="ic"><img src="img/burial-levels.svg" alt=""></div><div><h4>קבורה רוויה (רבודה)</h4><p>קבורה בזוגות, בקומות מעל או מתחת לאדמה. כל קבר מופיע במקום המדויק שלו.</p></div></div>
+      <div class="it"><div class="ic"><img src="img/burial-levels.svg" alt=""></div><div><h4>קבורה בקומות</h4><p>קבורה בזוגות, בקומות מעל או מתחת לאדמה. כל קבר מופיע במקום המדויק שלו.</p></div></div>
       <div class="it"><div class="ic"><img src="img/always-updated.svg" alt=""></div><div><h4>מעודכן תמיד</h4><p>כל שינוי נשמר מיד ומופיע אצל כל המשתמשים, בלי קבצים כפולים ובלי גרסאות ישנות.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="bg-gray">
+  <div class="wrap">
+    <div class="head">
+      <h2>איך זה עובד</h2>
+      <p>לא צריך להכין כלום מראש. אנחנו מגיעים, ממפים, מעבירים את הנתונים ומלמדים.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid3 steps">
+      <div class="feat"><img src="img/drone1-2.png" alt=""><div class="num">1</div><h3>סקירת השטח</h3><p>פגישה בבית העלמין: היכרות עם החלקות, עם צורת העבודה ועם הרישומים הקיימים, ספרים, קבצים או מערכת קודמת.</p></div>
+      <div class="feat"><img src="img/map.png" alt=""><div class="num">2</div><h3>מיפוי ואיסוף נתונים</h3><p>צילום אוויר של השטח, סימון כל קבר על המפה, והתאמה בין הרישומים לבין מה שיש בפועל.</p></div>
+      <div class="feat"><img src="img/app.png" alt=""><div class="num">3</div><h3>עלייה למערכת</h3><p>הנתונים עוברים למערכת ונבדקים איתכם, והצוות מקבל הדרכה. משם, ליווי ותמיכה שוטפים.</p></div>
     </div>
   </div>
 </section>
@@ -424,39 +457,27 @@ footer b{color:#ddd}
   </div>
 </section>
 
-<!-- PROCESS -->
-<section id="process" class="bg-gray">
+<!-- POTENTIAL (dark band, all as cubes) -->
+<section id="potential">
   <div class="wrap">
-    <div class="head">
-      <h2>איך זה עובד</h2>
-      <p>לא צריך להכין כלום מראש. אנחנו מגיעים, ממפים, מעבירים את הנתונים ומלמדים.</p>
+    <div class="pot-head">
+      <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></div>
+      <h2>מפה דיגיטלית בעוד מגוון תחומים</h2>
+      <p class="secure-sub">המערכת בנויה שכבות שכבות ויכולה לגדול לכל תחומי הניהול.</p>
       <div class="divider"></div>
     </div>
-    <div class="grid3 steps">
-      <div class="feat"><img src="img/drone1-2.png" alt=""><div class="num">1</div><h3>סקירת השטח</h3><p>פגישה בבית העלמין: היכרות עם החלקות, עם צורת העבודה ועם הרישומים הקיימים, ספרים, קבצים או מערכת קודמת.</p></div>
-      <div class="feat"><img src="img/map.png" alt=""><div class="num">2</div><h3>מיפוי ואיסוף נתונים</h3><p>צילום אוויר של השטח, סימון כל קבר על המפה, והתאמה בין הרישומים לבין מה שיש בפועל.</p></div>
-      <div class="feat"><img src="img/app.png" alt=""><div class="num">3</div><h3>עלייה למערכת</h3><p>הנתונים עוברים למערכת ונבדקים איתכם, והצוות מקבל הדרכה. משם, ליווי ותמיכה שוטפים.</p></div>
+    <div class="services-grid">
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg></span><h4>הזנת מפות GIS</h4><p>שכבות ה-GIS שכבר קיימות אצלכם נטענות ישר למפה. בלי להתחיל מאפס, ובלי לקפוץ בין תוכנות.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h4>התממשקות למערכות ממשלתיות</h4><p>המידע עובר בין המערכות לבד. מקלידים פעם אחת, וחוסכים זמן וטעויות.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a1.8 1.8 0 0 0 2.5 2.5l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h4>מיפוי תשתיות ליישוב</h4><p>מים, ביוב, תאורה וכבישים, כל צינור ועמוד במקום המדויק. כשיש תקלה, יודעים בדיוק לאן לשלוח את הצוות.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><circle cx="12" cy="8" r="2"/><path d="M10.8 9.7 6 21M13.2 9.7 18 21"/><path d="M7.5 17.5h9"/></svg></span><h4>תיעוד מפות תכנון</h4><p>תב"עות ותשריטים על המפה עצמה. רואים מה קיים, מה מתוכנן ומה מותר, בשכבה אחת.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/><path d="M4 21h16"/></svg></span><h4>מיפוי שטחי חקלאות</h4><p>כל חלקה, מעבד וגידול על המפה. תמונה מדויקת של השטח, עונה אחרי עונה.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5.5 20v-8.5L12 6l6.5 5.5V20"/><path d="M10 20v-4.5h4V20"/></svg></span><h4>מיפוי שטחי מושבים</h4><p>נחלות וחלקות עם גבולות ברורים ומידע מלא. בלי ניירת, ובלי ויכוחים על הקו.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V7l8 4v10z"/><path d="M3 21h18"/><path d="M17 17h1M13 17h1M8 17h1"/></svg></span><h4>מיפוי תשתיות לתעשייה</h4><p>מגרשים, עסקים ותשתיות באזור התעשייה, מוכנים לתכנון, לשיווק ולתחזוקה.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l6-4v17"/><path d="M11 21V10h8v11"/><path d="M8 10h.01M8 14h.01M14 14h2M14 17h2"/></svg></span><h4>מיפוי נכסים ומבנים</h4><p>כל מבנה ושטח ציבורי במקום אחד: מה יש, איפה הוא, ובאיזה מצב.</p></div>
+      <div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h4>בטיחות, איכות הסביבה ומיגון</h4><p>חומרים מסוכנים, יציאות חירום ומרחבים מוגנים מסומנים מראש, כדי שבשעת חירום כולם יודעים לאן הולכים.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- SECURITY (dark band, site style) -->
-<section id="security">
-  <div class="wrap">
-    <div class="secure">
-      <div class="secure-intro">
-        <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
-        <h2>המידע מאובטח</h2>
-        <div class="divider"></div>
-        <p class="secure-sub">מדובר במידע רגיש על אנשים ומשפחות. המערכת בנויה כך שרק מי שצריך רואה אותו.</p>
-      </div>
-      <ul class="secure-list">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14 9l2 2"/></svg></span><div><h4>הרשאות לפי תפקיד</h4><p>מנהל מועצה, מנהל בית עלמין, עורך או צופה. כל אחד רואה ועושה רק את מה שמותר לו.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h4>אימות דו-שלבי</h4><p>כניסת מנהלים עם סיסמה וקוד מאפליקציה בטלפון.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div><h4>יומן פעולות</h4><p>כל שינוי נרשם: מי, מתי ומה השתנה.</p></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fec211" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><h4>חיבור מוצפן</h4><p>כל התקשורת עם המערכת עוברת בחיבור מוצפן (HTTPS).</p></div></li>
-      </ul>
-    </div>
+    <div class="pot-cta"><a href="#contact" class="btn">לתיאום פגישה</a></div>
   </div>
 </section>
 
@@ -483,8 +504,8 @@ footer b{color:#ddd}
 <section id="contact">
   <div class="wrap">
     <div class="head">
-      <h2>בואו נראה את זה על בית העלמין שלכם</h2>
-      <p>השאירו פרטים ונחזור אליכם לתיאום הדגמה: בטלפון, בזום או אצלכם.</p>
+      <h2>נשמח לדבר איתכם</h2>
+      <p>השאירו פרטים ונחזור אליכם לתיאום פגישה: טלפונית, בזום או אצלכם.</p>
       <div class="divider"></div>
     </div>
     <div class="contact-ways">
@@ -505,7 +526,7 @@ footer b{color:#ddd}
 <footer>
   <div class="logo"><img src="img/digitalmap-LOGO-white.svg" alt="digitalmap" class="logo-img logo-foot"></div>
   <div>054-4202447 · info@digitalmap.co.il</div>
-  <div style="margin-top:6px">© <b>DIGITAL</b>MAP · מיפוי דיגיטלי לבתי עלמין</div>
+  <div style="margin-top:6px">© <b>DIGITAL</b>MAP · מיפוי דיגיטלי</div>
 </footer>
 
 <script>
